@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindGate Pro | Sistema de Neuro-Aprendizagem</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-sepia">
+
+    <div id="auth-screen" class="overlay">
+        <div class="auth-card">
+            <h1>MindGate <span>Pro</span></h1>
+            <input type="email" id="login-email" placeholder="E-mail">
+            <input type="password" id="login-pass" placeholder="Senha">
+            <button onclick="Core.login()">Acessar Estação</button>
+        </div>
+    </div>
+
+    <div id="app-shell" style="display:none;">
+        <aside class="sidebar">
+            <div class="logo">MG</div>
+            <nav>
+                <button onclick="UI.switch('reader')">📖</button>
+                <button onclick="UI.switch('stats')">📊</button>
+                <button onclick="UI.switch('admin')">⚙️</button>
+            </nav>
+        </aside>
+
+        <main class="viewport">
+            <section id="sec-reader" class="page active">
+                <div class="toolbar">
+                    <input type="file" id="pdf-input" accept=".pdf">
+                    <div class="nav-controls">
+                        <button onclick="PDFEngine.changePage(-1)">Anterior</button>
+                        <span id="page-status">Página: 0/0</span>
+                        <button onclick="PDFEngine.tryNextPage()">Próxima</button>
+                    </div>
+                </div>
+                
+                <div id="canvas-wrapper">
+                    <canvas id="pdf-render"></canvas>
+                    
+                    <div id="quiz-overlay" class="hidden">
+                        <div class="quiz-box">
+                            <h2>🧠 Desafio de Retenção</h2>
+                            <p>Para liberar a página <span id="next-pg-num"></span>, prove seu conhecimento:</p>
+                            <div id="quiz-container"></div>
+                            <button class="btn-verify" onclick="Quiz.verify()">Validar (Mínimo 85%)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-stats" class="page">
+                <h2>Performance de Aprendizado</h2>
+                <div class="chart-box"><canvas id="perf-chart"></canvas></div>
+                <button class="btn-action" onclick="DataEngine.exportExcel()">Exportar Relatório Detalhado</button>
+            </section>
+
+            <section id="sec-admin" class="page">
+                <h2>Painel Administrativo</h2>
+                <div class="admin-form">
+                    <label>Chave de API (Token):</label>
+                    <input type="password" id="admin-token" placeholder="Insira seu Token de Pagamento">
+                    <button onclick="Core.saveConfig()">Salvar Configuração</button>
+                </div>
+                <div class="web-search-area">
+                    <iframe src="https://www.bing.com" id="search-frame"></iframe>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
